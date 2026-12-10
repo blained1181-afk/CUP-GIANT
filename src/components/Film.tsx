@@ -131,18 +131,18 @@ export default function Film({
       style={{ ["--span" as string]: `${(n - 1) * per}dvh`, ["--n" as string]: n }}
     >
       <div className="stage">
-        {items.map((child, i) => (
+         {items.map((child, i) => (
           <div className="scene" key={i} data-i={i} aria-label={labels[i]}>
+            <svg className="contours" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              {CONTOURS.map((d, k) => (
+                <path key={k} d={d} pathLength={1} style={{ ["--ci" as string]: k }} />
+              ))}
+            </svg>
             {child}
           </div>
         ))}
 
         <div className="film-fx" aria-hidden="true">
-          <svg className="contours" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-            {CONTOURS.map((d, i) => (
-              <path key={i} d={d} pathLength={1} style={{ ["--ci" as string]: i }} />
-            ))}
-          </svg>
           <div className="light" />
         </div>
 
