@@ -95,7 +95,8 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 640; line-height: 1.
 @keyframes cue { 0%,100% { transform: scaleY(.3); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } }
 @keyframes drift { from { transform: scale(1); } to { transform: scale(1.06) translate3d(-1%, 0, 0); } }
 
-.contours { width: 100%; height: 100%; display: block; }
+.scene > .contours { display: none; position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; opacity: .5; }
+@media (prefers-reduced-motion: no-preference) { .js .scene > .contours { display: block; } }
 .contours path { fill: none; stroke: #fff; stroke-width: 1.3; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: calc(1 - clamp(0, calc(var(--s, 0) * 1.7 + .12 - var(--ci, 0) * .045), 1)); opacity: .7; }
 .light { position: absolute; inset: 0; background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 40%), rgba(255, 238, 200, .5), transparent 65%); }
 
